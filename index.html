@@ -4,9 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('loramesh.appearance.v1'));
+        const theme = saved?.version === 1 && saved.current?.appearance?.theme;
+        if (theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.look = 'dark';
+          document.documentElement.style.backgroundColor = '#101620';
+          document.querySelector('meta[name=theme-color]').content = '#101620';
+        }
+      } catch { /* The default stylesheet is available when storage is blocked. */ }
+    </script>
     <title>LoRa Mesh Lab · Mô phỏng cảnh báo lũ</title>
-    <script type="module" crossorigin src="/LoRaSim_Rust_Local/assets/index-1uaUsrE7.js"></script>
-    <link rel="stylesheet" crossorigin href="/LoRaSim_Rust_Local/assets/index-CTEoCLeD.css">
+    <script type="module" crossorigin src="/LoRaSim_Rust_Local/assets/index-BdZut2kW.js"></script>
+    <link rel="stylesheet" crossorigin href="/LoRaSim_Rust_Local/assets/index-iTv7S_Vs.css">
   </head>
   <body><div id="app"></div></body>
 </html>
